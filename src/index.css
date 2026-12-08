@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@theme {
+  --color-ink: #1f1b11;
+  --color-forest: #d99a12;
+  --color-moss: #eee5ce;
+  --color-sand: #faf7ef;
+  --color-clay: #8c6818;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-bold;
+  }
+  body {
+    @apply m-0 bg-sand text-ink antialiased;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
