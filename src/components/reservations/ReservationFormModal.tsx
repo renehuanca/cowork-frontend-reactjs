@@ -25,6 +25,9 @@ const emptyReservation: Reservation = {
   createdAt: '',
 };
 
+const OPENING_TIME = '08:30';
+const CLOSING_TIME = '18:30';
+
 export function ReservationFormModal({ isOpen, reservation, onClose, onSave }: ReservationFormModalProps) {
   const { clients, spaces } = useCoworkData();
   const [form, setForm] = useState<Reservation>(emptyReservation);
@@ -48,6 +51,10 @@ export function ReservationFormModal({ isOpen, reservation, onClose, onSave }: R
   const submit = async () => {
     if (!form.clientId || !form.spaceId || !form.date) {
       setError('Completa cliente, espacio y fecha.');
+      return;
+    }
+    if (form.startTime < OPENING_TIME || form.endTime > CLOSING_TIME) {
+      setError(`El horario de reserva es de ${OPENING_TIME} a ${CLOSING_TIME}.`);
       return;
     }
     if (form.endTime <= form.startTime) {
@@ -94,8 +101,8 @@ export function ReservationFormModal({ isOpen, reservation, onClose, onSave }: R
         </label>
         <TextField label="Fecha" type="date" value={form.date} onChange={(e) => update('date', e.target.value)} />
         <TextField label="Asistentes" type="number" min="1" value={form.guests} onChange={(e) => update('guests', Number(e.target.value))} />
-        <TextField label="Hora de inicio" type="time" value={form.startTime} onChange={(e) => update('startTime', e.target.value)} />
-        <TextField label="Hora de fin" type="time" value={form.endTime} onChange={(e) => update('endTime', e.target.value)} />
+        <TextField label="Hora de inicio" type="time" min={OPENING_TIME} max={CLOSING_TIME} value={form.startTime} onChange={(e) => update('startTime', e.target.value)} />
+        <TextField label="Hora de fin" type="time" min={OPENING_TIME} max={CLOSING_TIME} value={form.endTime} onChange={(e) => update('endTime', e.target.value)} />
         <label className="text-sm font-bold sm:col-span-2">Estado
           <select value={form.status} onChange={(e) => update('status', e.target.value as ReservationStatus)} className="mt-2 w-full rounded-xl border border-ink/15 bg-sand px-4 py-3 font-normal outline-none">
             <option>Pendiente</option>

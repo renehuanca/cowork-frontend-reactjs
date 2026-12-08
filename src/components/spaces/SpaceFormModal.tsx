@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { coworkApi } from '../../api/coworkApi';
+import { SPACE_TYPES } from '../../types';
 import type { Space } from '../../types';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
@@ -11,9 +12,8 @@ interface SpaceFormModalProps {
   onSave: (space: Omit<Space, 'id'>) => Promise<unknown> | void;
 }
 
-const types: Space['type'][] = ['Escritorio flexible', 'Escritorio fijo', 'Sala de reuniones', 'Sala privada'];
 const emptySpace: Space = {
-  id: '', name: '', type: types[0], description: '', capacity: 1, price: 0, priceUnit: 'día', image: '', features: [], available: true,
+  id: '', name: '', type: SPACE_TYPES[0], description: '', capacity: 1, price: 0, priceUnit: 'día', image: '', features: [], available: true,
 };
 
 export function SpaceFormModal({ space, onClose, onSave }: SpaceFormModalProps) {
@@ -22,6 +22,8 @@ export function SpaceFormModal({ space, onClose, onSave }: SpaceFormModalProps) 
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  // Mantiene visible el tipo antiguo si el espacio se creó antes del cambio de categorías.
+  const typeOptions = SPACE_TYPES.includes(form.type) ? SPACE_TYPES : [form.type, ...SPACE_TYPES];
 
   const update = <K extends keyof Space>(key: K, value: Space[K]) =>
     setForm((current) => ({ ...current, [key]: value }));
@@ -77,7 +79,7 @@ export function SpaceFormModal({ space, onClose, onSave }: SpaceFormModalProps) 
         <TextField label="Nombre" name="name" value={form.name} onChange={(e) => update('name', e.target.value)} placeholder="Ej. Sala Aymara" className="sm:col-span-2" />
         <label className="text-sm font-bold sm:col-span-2">Tipo
           <select value={form.type} onChange={(e) => update('type', e.target.value as Space['type'])} className="mt-2 w-full rounded-xl border border-ink/15 bg-sand px-4 py-3 font-normal outline-none">
-            {types.map((type) => <option key={type}>{type}</option>)}
+            {typeOptions.map((type) => <option key={type}>{type}</option>)}
           </select>
         </label>
         <label className="text-sm font-bold sm:col-span-2">Descripción

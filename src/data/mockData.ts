@@ -8,7 +8,7 @@ export const spaces: Space[] = [
   {
     id: "flex",
     name: "Coworking Flexible",
-    type: "Escritorio flexible",
+    type: "Ambiente flex",
     description:
       "Tu lugar para enfocarte, crear y conectar. Elige un escritorio disponible y hazlo tuyo por el día.",
     capacity: 1,
@@ -26,7 +26,7 @@ export const spaces: Space[] = [
   {
     id: "fijo",
     name: "Escritorio Residente",
-    type: "Escritorio fijo",
+    type: "Ambiente flex",
     description:
       "Un espacio personal para quienes hacen del cowork su segunda casa. Incluye cajonera y acceso 24/7.",
     capacity: 1,
@@ -57,7 +57,7 @@ export const spaces: Space[] = [
   {
     id: "privada",
     name: "Oficina Nido",
-    type: "Sala privada",
+    type: "Oficina privada",
     description:
       "Privacidad, calma y todo lo necesario para que tu equipo trabaje a su propio ritmo.",
     capacity: 4,

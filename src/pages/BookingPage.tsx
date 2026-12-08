@@ -7,6 +7,9 @@ import { useCoworkData } from '../store/CoworkDataContext';
 import { Button, formatMoney } from '../components/ui';
 import type { Reservation } from '../types';
 
+const OPENING_TIME = '08:30';
+const CLOSING_TIME = '18:30';
+
 export function BookingPage() {
   const { id } = useParams();
   const { getSpace } = useCoworkData();
@@ -40,6 +43,10 @@ export function BookingPage() {
     }
     if (guests < 1 || guests > space.capacity) {
       setError(`El espacio admite entre 1 y ${space.capacity} personas.`);
+      return;
+    }
+    if (startTime < OPENING_TIME || endTime > CLOSING_TIME) {
+      setError(`El horario de reserva es de ${OPENING_TIME} a ${CLOSING_TIME}.`);
       return;
     }
     if (endTime <= startTime) {
@@ -118,8 +125,8 @@ export function BookingPage() {
               { name: 'email', label: 'Correo electrónico', type: 'email' },
               { name: 'phone', label: 'Teléfono', type: 'tel' },
               { name: 'date', label: 'Fecha', type: 'date', min: new Date().toISOString().slice(0, 10) },
-              { name: 'startTime', label: 'Hora de inicio', type: 'time', defaultValue: '09:00' },
-              { name: 'endTime', label: 'Hora de fin', type: 'time', defaultValue: '10:00' },
+              { name: 'startTime', label: 'Hora de inicio', type: 'time', min: OPENING_TIME, max: CLOSING_TIME, defaultValue: '09:00' },
+              { name: 'endTime', label: 'Hora de fin', type: 'time', min: OPENING_TIME, max: CLOSING_TIME, defaultValue: '10:00' },
               { name: 'guests', label: 'Número de asistentes', type: 'number', min: '1', max: String(space.capacity), defaultValue: '1' },
             ].map((field) => (
               <label key={field.name} className="text-sm font-bold">

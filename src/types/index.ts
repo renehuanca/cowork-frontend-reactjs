@@ -1,13 +1,18 @@
 export type ReservationStatus = "Pendiente" | "Confirmada" | "Cancelada";
 
+export const SPACE_TYPES = [
+  "Oficina privada",
+  "Sala de capacitación",
+  "Sala de reuniones",
+  "Ambiente flex",
+] as const;
+
+export type SpaceType = (typeof SPACE_TYPES)[number];
+
 export interface Space {
   id: string;
   name: string;
-  type:
-    | "Escritorio flexible"
-    | "Escritorio fijo"
-    | "Sala de reuniones"
-    | "Sala privada";
+  type: SpaceType;
   description: string;
   capacity: number;
   price: number;

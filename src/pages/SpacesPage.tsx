@@ -2,17 +2,12 @@ import { Search } from "lucide-react";
 import { useState } from "react";
 import { useCoworkData } from "../store/CoworkDataContext";
 import { SpaceCard } from "../components/ui";
+import { SPACE_TYPES } from "../types";
 export function SpacesPage() {
   const { spaces } = useCoworkData();
   const [filter, setFilter] = useState("Todos");
   const [search, setSearch] = useState("");
-  const types = [
-    "Todos",
-    "Escritorio flexible",
-    "Escritorio fijo",
-    "Sala de reuniones",
-    "Sala privada",
-  ];
+  const types: string[] = ["Todos", ...SPACE_TYPES];
   const filtered = spaces.filter(
     (s) =>
       s.available &&
