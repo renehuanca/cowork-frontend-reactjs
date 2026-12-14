@@ -412,62 +412,115 @@ function ReportCard({
   title,
   description,
   onDownload,
+  children,
 }: {
   title: string;
   description: string;
   onDownload: () => void;
+  children?: React.ReactNode;
 }) {
   return (
-    <article className="flex flex-col rounded-2xl bg-white p-5 shadow-sm">
-      <h3 className="font-display text-xl">{title}</h3>
-      <p className="mt-2 flex-1 text-sm leading-6 text-ink/60">
-        {description}
-      </p>
-      <button
-        type="button"
-        onClick={onDownload}
-        className="mt-4 inline-flex items-center gap-2 self-start rounded-full bg-forest px-4 py-2 text-sm font-bold text-white transition-opacity hover:opacity-90"
-      >
-        <Download size={16} /> Descargar
-      </button>
+    <article className="flex w-full flex-col gap-4 rounded-2xl bg-white p-5 shadow-sm lg:flex-row lg:items-center lg:justify-between">
+      <div className="lg:max-w-lg">
+        <h3 className="font-display text-xl">{title}</h3>
+        <p className="mt-2 text-sm leading-6 text-ink/60">{description}</p>
+      </div>
+      <div className="flex flex-wrap items-end gap-3">
+        {children}
+        <button
+          type="button"
+          onClick={onDownload}
+          className="inline-flex items-center gap-2 rounded-full bg-forest px-4 py-2 text-sm font-bold text-white transition-opacity hover:opacity-90"
+        >
+          <Download size={16} /> Descargar
+        </button>
+      </div>
     </article>
+  );
+}
+
+function ReportDateRange({
+  from,
+  to,
+  count,
+  error,
+  onFrom,
+  onTo,
+  onClear,
+}: {
+  from: string;
+  to: string;
+  count: number;
+  error: string;
+  onFrom: (value: string) => void;
+  onTo: (value: string) => void;
+  onClear: () => void;
+}) {
+  return (
+    <div className="flex flex-wrap items-end gap-3">
+      <label className="text-sm font-bold">
+        Desde
+        <input
+          type="date"
+          value={from}
+          onChange={(e) => onFrom(e.target.value)}
+          className="mt-1 block rounded-xl border border-ink/15 bg-sand px-3 py-2 font-normal outline-none"
+        />
+      </label>
+      <label className="text-sm font-bold">
+        Hasta
+        <input
+          type="date"
+          value={to}
+          onChange={(e) => onTo(e.target.value)}
+          className="mt-1 block rounded-xl border border-ink/15 bg-sand px-3 py-2 font-normal outline-none"
+        />
+      </label>
+      <span className="text-sm text-ink/60">{count} reservas en el rango</span>
+      {(from || to) && (
+        <button
+          type="button"
+          onClick={onClear}
+          className="text-sm font-bold text-ink/50 underline"
+        >
+          Limpiar
+        </button>
+      )}
+      {error && <p className="w-full text-sm text-rose-700">{error}</p>}
+    </div>
   );
 }
 
 export function AdminReportsPage() {
   const { spaces, clients, reservations, getClient, getSpace } = useCoworkData();
-  const [from, setFrom] = useState("");
-  const [to, setTo] = useState("");
-  const [pdfError, setPdfError] = useState("");
+  const [resFrom, setResFrom] = useState("");
+  const [resTo, setResTo] = useState("");
+  const [resError, setResError] = useState("");
+  const [revFrom, setRevFrom] = useState("");
+  const [revTo, setRevTo] = useState("");
+  const [revError, setRevError] = useState("");
 
-  const inRange = reservations.filter(
-    (r) => (!from || r.date >= from) && (!to || r.date <= to),
-  );
-  const revenueInRange = getRevenueBySpace(spaces, inRange);
-  const totalInRange = revenueInRange.reduce(
-    (sum, item) => sum + item.revenue,
-    0,
-  );
+  const filterByRange = (from: string, to: string) =>
+    reservations.filter(
+      (r) => (!from || r.date >= from) && (!to || r.date <= to),
+    );
+
+  const reservationsInResRange = filterByRange(resFrom, resTo);
+  const reservationsInRevRange = filterByRange(revFrom, revTo);
   const allRevenue = getRevenueBySpace(spaces, reservations);
   const totalRevenue = allRevenue.reduce((sum, item) => sum + item.revenue, 0);
-  const rangeLabel =
+  const rangeLabel = (from: string, to: string) =>
     from || to ? `${from || "inicio"} a ${to || "hoy"}` : "Todas las fechas";
 
-  const checkRange = () => {
-    if (from && to && from > to) {
-      setPdfError('La fecha "Desde" no puede ser posterior a "Hasta".');
-      return false;
-    }
-    setPdfError("");
-    return true;
-  };
+  const rangeIsValid = (from: string, to: string) =>
+    !(from && to && from > to);
 
   const countByStatus = (
     list: { status: ReservationStatus }[],
     status: ReservationStatus,
   ) => list.filter((r) => r.status === status).length;
 
-  const fileFor = (name: string) =>
+  const fileFor = (name: string, from: string, to: string) =>
     from || to
       ? `${name}-${from || "inicio"}-${to || "hoy"}.pdf`
       : `${name}-todas-las-fechas.pdf`;
@@ -519,13 +572,17 @@ export function AdminReportsPage() {
   };
 
   const downloadReservations = () => {
-    if (!checkRange()) return;
+    if (!rangeIsValid(resFrom, resTo)) {
+      setResError('La fecha "Desde" no puede ser posterior a "Hasta".');
+      return;
+    }
+    setResError("");
     downloadTablePdf({
       title: "Reporte de reservas",
-      subtitle: `Periodo: ${rangeLabel}`,
+      subtitle: `Periodo: ${rangeLabel(resFrom, resTo)}`,
       summary: [
-        `Reservas: ${inRange.length}`,
-        `Confirmadas: ${countByStatus(inRange, "Confirmada")} | Pendientes: ${countByStatus(inRange, "Pendiente")} | Canceladas: ${countByStatus(inRange, "Cancelada")}`,
+        `Reservas: ${reservationsInResRange.length}`,
+        `Confirmadas: ${countByStatus(reservationsInResRange, "Confirmada")} | Pendientes: ${countByStatus(reservationsInResRange, "Pendiente")} | Canceladas: ${countByStatus(reservationsInResRange, "Cancelada")}`,
       ],
       tables: [
         {
@@ -537,7 +594,7 @@ export function AdminReportsPage() {
             "Estado",
             "Total (Bs)",
           ],
-          body: inRange.map((r) => [
+          body: reservationsInResRange.map((r) => [
             getClient(r.clientId)?.name ?? "Cliente eliminado",
             getSpace(r.spaceId)?.name ?? "Espacio eliminado",
             r.date,
@@ -547,15 +604,24 @@ export function AdminReportsPage() {
           ]),
         },
       ],
-      filename: fileFor("reporte-reservas"),
+      filename: fileFor("reporte-reservas", resFrom, resTo),
     });
   };
 
   const downloadRevenue = () => {
-    if (!checkRange()) return;
+    if (!rangeIsValid(revFrom, revTo)) {
+      setRevError('La fecha "Desde" no puede ser posterior a "Hasta".');
+      return;
+    }
+    setRevError("");
+    const revenueInRange = getRevenueBySpace(spaces, reservationsInRevRange);
+    const totalInRange = revenueInRange.reduce(
+      (sum, item) => sum + item.revenue,
+      0,
+    );
     downloadTablePdf({
       title: "Ingresos por espacio",
-      subtitle: `Periodo: ${rangeLabel}`,
+      subtitle: `Periodo: ${rangeLabel(revFrom, revTo)}`,
       summary: [`Ingresos totales: Bs ${totalInRange}`],
       tables: [
         {
@@ -573,7 +639,7 @@ export function AdminReportsPage() {
           ]),
         },
       ],
-      filename: fileFor("reporte-ingresos"),
+      filename: fileFor("reporte-ingresos", revFrom, revTo),
     });
   };
 
@@ -602,53 +668,9 @@ export function AdminReportsPage() {
       <p className="mt-2 text-ink/60">
         Descarga la información del coworking en PDF.
       </p>
-      <div className="mt-6 rounded-2xl bg-white p-6 shadow-sm">
-        <h2 className="font-display text-2xl">Rango de fechas</h2>
-        <p className="mt-2 max-w-2xl text-sm text-ink/60">
-          Se aplica a los reportes de reservas e ingresos por espacio. El
-          reporte general y el de clientes incluyen todas las fechas.
-        </p>
-        <div className="mt-4 flex flex-wrap items-end gap-3">
-          <label className="text-sm font-bold">
-            Desde
-            <input
-              type="date"
-              value={from}
-              onChange={(e) => setFrom(e.target.value)}
-              className="mt-1 block rounded-xl border border-ink/15 bg-sand px-3 py-2 font-normal outline-none"
-            />
-          </label>
-          <label className="text-sm font-bold">
-            Hasta
-            <input
-              type="date"
-              value={to}
-              onChange={(e) => setTo(e.target.value)}
-              className="mt-1 block rounded-xl border border-ink/15 bg-sand px-3 py-2 font-normal outline-none"
-            />
-          </label>
-          <span className="text-sm text-ink/60">
-            {inRange.length} reservas en el rango
-          </span>
-          {(from || to) && (
-            <button
-              type="button"
-              onClick={() => {
-                setFrom("");
-                setTo("");
-                setPdfError("");
-              }}
-              className="text-sm font-bold text-ink/50 underline"
-            >
-              Limpiar
-            </button>
-          )}
-        </div>
-        {pdfError && <p className="mt-3 text-sm text-rose-700">{pdfError}</p>}
-      </div>
       <div className="mt-9">
         <h2 className="font-display text-2xl">Reportes disponibles</h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-4 flex flex-col gap-4">
           <ReportCard
             title="Reporte general (PDF)"
             description="Todas las fechas. Ingresos, estados y detalle de todas las reservas."
@@ -656,14 +678,42 @@ export function AdminReportsPage() {
           />
           <ReportCard
             title="Reservas (PDF)"
-            description="Reservas del rango de fechas elegido, con cliente, espacio, horario y estado."
+            description="Con cliente, espacio, horario y estado. Puedes elegir un rango de fechas o dejarlo vacío para incluir todas."
             onDownload={downloadReservations}
-          />
+          >
+            <ReportDateRange
+              from={resFrom}
+              to={resTo}
+              count={reservationsInResRange.length}
+              error={resError}
+              onFrom={setResFrom}
+              onTo={setResTo}
+              onClear={() => {
+                setResFrom("");
+                setResTo("");
+                setResError("");
+              }}
+            />
+          </ReportCard>
           <ReportCard
             title="Ingresos por espacio (PDF)"
-            description="Ingresos, reservas y ticket promedio por espacio en el rango de fechas elegido."
+            description="Ingresos, reservas y ticket promedio por espacio. Puedes elegir un rango de fechas o dejarlo vacío para incluir todas."
             onDownload={downloadRevenue}
-          />
+          >
+            <ReportDateRange
+              from={revFrom}
+              to={revTo}
+              count={reservationsInRevRange.length}
+              error={revError}
+              onFrom={setRevFrom}
+              onTo={setRevTo}
+              onClear={() => {
+                setRevFrom("");
+                setRevTo("");
+                setRevError("");
+              }}
+            />
+          </ReportCard>
           <ReportCard
             title="Clientes (PDF)"
             description="Todos los clientes registrados con su contacto y cantidad de reservas."
