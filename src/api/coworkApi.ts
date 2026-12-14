@@ -2,11 +2,11 @@ import type { Client, Reservation, Space, User, UserSession } from '../types';
 import { api } from './http';
 
 export interface CreateReservationPayload {
-  clientId?: string;
+  clientId?: number;
   name: string;
   email: string;
   phone: string;
-  spaceId: string;
+  spaceId: number;
   date: string;
   startTime: string;
   endTime: string;
@@ -21,7 +21,7 @@ export interface LookupItem {
 
 export interface LoginResponse {
   accessToken: string;
-  user: UserSession & { id: string };
+  user: UserSession & { id: number };
 }
 
 export interface CreateUserPayload {
@@ -39,8 +39,8 @@ export interface UpdateUserPayload {
 }
 
 export interface AccessLog {
-  id: string;
-  userId: string | null;
+  id: number;
+  userId: number | null;
   email: string;
   ip: string;
   event: 'INGRESO' | 'SALIDA' | 'FALLIDO';
@@ -52,9 +52,9 @@ export const coworkApi = {
   getSpaces: () => api<Space[]>('/spaces'),
   createSpace: (data: Omit<Space, 'id'>) =>
     api<Space>('/spaces', { method: 'POST', body: JSON.stringify(data) }),
-  updateSpace: (id: string, data: Partial<Omit<Space, 'id'>>) =>
+  updateSpace: (id: number, data: Partial<Omit<Space, 'id'>>) =>
     api<Space>(`/spaces/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
-  deleteSpace: (id: string) =>
+  deleteSpace: (id: number) =>
     api<{ deleted: boolean }>(`/spaces/${id}`, { method: 'DELETE' }),
   uploadSpaceImage: (file: File) => {
     const body = new FormData();
@@ -65,17 +65,17 @@ export const coworkApi = {
   getClients: () => api<Client[]>('/clients'),
   createClient: (data: Omit<Client, 'id' | 'avatar'>) =>
     api<Client>('/clients', { method: 'POST', body: JSON.stringify(data) }),
-  updateClient: (id: string, data: Partial<Omit<Client, 'id' | 'avatar'>>) =>
+  updateClient: (id: number, data: Partial<Omit<Client, 'id' | 'avatar'>>) =>
     api<Client>(`/clients/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
-  deleteClient: (id: string) =>
+  deleteClient: (id: number) =>
     api<{ deleted: boolean }>(`/clients/${id}`, { method: 'DELETE' }),
 
   getReservations: () => api<Reservation[]>('/reservations'),
   createReservation: (data: CreateReservationPayload) =>
     api<Reservation>('/reservations', { method: 'POST', body: JSON.stringify(data) }),
-  updateReservation: (id: string, data: Partial<Reservation>) =>
+  updateReservation: (id: number, data: Partial<Reservation>) =>
     api<Reservation>(`/reservations/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
-  deleteReservation: (id: string) =>
+  deleteReservation: (id: number) =>
     api<{ deleted: boolean }>(`/reservations/${id}`, { method: 'DELETE' }),
   lookupReservations: (email: string) =>
     api<LookupItem[]>(`/reservations/lookup?email=${encodeURIComponent(email)}`),
@@ -101,8 +101,8 @@ export const coworkApi = {
   getUsers: () => api<User[]>('/users'),
   createUser: (data: CreateUserPayload) =>
     api<User>('/users', { method: 'POST', body: JSON.stringify(data) }),
-  updateUser: (id: string, data: UpdateUserPayload) =>
+  updateUser: (id: number, data: UpdateUserPayload) =>
     api<User>(`/users/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
-  deleteUser: (id: string) =>
+  deleteUser: (id: number) =>
     api<{ deleted: boolean }>(`/users/${id}`, { method: 'DELETE' }),
 };

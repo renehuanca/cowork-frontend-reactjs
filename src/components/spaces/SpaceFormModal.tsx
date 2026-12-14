@@ -13,7 +13,7 @@ interface SpaceFormModalProps {
 }
 
 const emptySpace: Space = {
-  id: '', name: '', type: SPACE_TYPES[0], description: '', capacity: 1, price: 0, priceUnit: 'día', image: '', features: [], available: true,
+  id: 0, name: '', type: SPACE_TYPES[0], description: '', capacity: 1, price: 0, priceUnit: 'día', image: '', features: [], available: true,
 };
 
 export function SpaceFormModal({ space, onClose, onSave }: SpaceFormModalProps) {

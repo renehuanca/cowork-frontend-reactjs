@@ -13,9 +13,9 @@ interface ReservationFormModalProps {
 }
 
 const emptyReservation: Reservation = {
-  id: '',
-  clientId: '',
-  spaceId: '',
+  id: 0,
+  clientId: 0,
+  spaceId: 0,
   date: '',
   startTime: '09:00',
   endTime: '10:00',
@@ -38,8 +38,8 @@ export function ReservationFormModal({ isOpen, reservation, onClose, onSave }: R
     setForm(
       reservation ?? {
         ...emptyReservation,
-        clientId: clients[0]?.id ?? '',
-        spaceId: spaces[0]?.id ?? '',
+        clientId: clients[0]?.id ?? 0,
+        spaceId: spaces[0]?.id ?? 0,
       },
     );
     setError('');
@@ -88,13 +88,13 @@ export function ReservationFormModal({ isOpen, reservation, onClose, onSave }: R
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="text-sm font-bold">Cliente
-          <select value={form.clientId} onChange={(e) => update('clientId', e.target.value)} className="mt-2 w-full rounded-xl border border-ink/15 bg-sand px-4 py-3 font-normal outline-none">
+          <select value={form.clientId || ''} onChange={(e) => update('clientId', Number(e.target.value))} className="mt-2 w-full rounded-xl border border-ink/15 bg-sand px-4 py-3 font-normal outline-none">
             <option value="">Selecciona un cliente</option>
             {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
           </select>
         </label>
         <label className="text-sm font-bold">Espacio
-          <select value={form.spaceId} onChange={(e) => update('spaceId', e.target.value)} className="mt-2 w-full rounded-xl border border-ink/15 bg-sand px-4 py-3 font-normal outline-none">
+          <select value={form.spaceId || ''} onChange={(e) => update('spaceId', Number(e.target.value))} className="mt-2 w-full rounded-xl border border-ink/15 bg-sand px-4 py-3 font-normal outline-none">
             <option value="">Selecciona un espacio</option>
             {spaces.map((space) => <option key={space.id} value={space.id}>{space.name}</option>)}
           </select>

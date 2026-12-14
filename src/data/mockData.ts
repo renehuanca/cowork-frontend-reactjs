@@ -6,7 +6,7 @@ import oficinaPrivada2 from "../assets/oficina-privada-2.webp";
 
 export const spaces: Space[] = [
   {
-    id: "flex",
+    id: 1,
     name: "Coworking Flexible",
     type: "Ambiente flex",
     description:
@@ -24,7 +24,7 @@ export const spaces: Space[] = [
     available: true,
   },
   {
-    id: "fijo",
+    id: 2,
     name: "Escritorio Residente",
     type: "Ambiente flex",
     description:
@@ -42,7 +42,7 @@ export const spaces: Space[] = [
     available: true,
   },
   {
-    id: "reunion",
+    id: 3,
     name: "Sala Illimani",
     type: "Sala de reuniones",
     description:
@@ -55,7 +55,7 @@ export const spaces: Space[] = [
     available: true,
   },
   {
-    id: "privada",
+    id: 4,
     name: "Oficina Nido",
     type: "Oficina privada",
     description:
@@ -76,7 +76,7 @@ export const spaces: Space[] = [
 
 export const clients: Client[] = [
   {
-    id: "c1",
+    id: 1,
     name: "Valeria Mendoza",
     email: "valeria@estudioandino.bo",
     phone: "789 455 20",
@@ -84,7 +84,7 @@ export const clients: Client[] = [
     avatar: "VM",
   },
   {
-    id: "c2",
+    id: 2,
     name: "Diego Arce",
     email: "diego.arce@mail.com",
     phone: "720 115 04",
@@ -92,7 +92,7 @@ export const clients: Client[] = [
     avatar: "DA",
   },
   {
-    id: "c3",
+    id: 3,
     name: "Camila Flores",
     email: "camila@volta.bo",
     phone: "765 291 00",
@@ -100,7 +100,7 @@ export const clients: Client[] = [
     avatar: "CF",
   },
   {
-    id: "c4",
+    id: 4,
     name: "Rodrigo Paredes",
     email: "rodrigo@nub.bo",
     phone: "706 234 18",
@@ -111,9 +111,9 @@ export const clients: Client[] = [
 
 export const initialReservations: Reservation[] = [
   {
-    id: "R-1042",
-    clientId: "c1",
-    spaceId: "reunion",
+    id: 1042,
+    clientId: 1,
+    spaceId: 3,
     date: "2026-09-24",
     startTime: "10:00",
     endTime: "12:00",
@@ -123,9 +123,9 @@ export const initialReservations: Reservation[] = [
     createdAt: "2026-09-20",
   },
   {
-    id: "R-1041",
-    clientId: "c2",
-    spaceId: "flex",
+    id: 1041,
+    clientId: 2,
+    spaceId: 1,
     date: "2026-09-23",
     startTime: "09:00",
     endTime: "18:00",
@@ -135,9 +135,9 @@ export const initialReservations: Reservation[] = [
     createdAt: "2026-09-19",
   },
   {
-    id: "R-1040",
-    clientId: "c3",
-    spaceId: "reunion",
+    id: 1040,
+    clientId: 3,
+    spaceId: 3,
     date: "2026-09-22",
     startTime: "15:00",
     endTime: "17:00",
@@ -147,9 +147,9 @@ export const initialReservations: Reservation[] = [
     createdAt: "2026-09-18",
   },
   {
-    id: "R-1039",
-    clientId: "c1",
-    spaceId: "fijo",
+    id: 1039,
+    clientId: 1,
+    spaceId: 2,
     date: "2026-09-01",
     startTime: "09:00",
     endTime: "18:00",
@@ -159,9 +159,9 @@ export const initialReservations: Reservation[] = [
     createdAt: "2026-08-28",
   },
   {
-    id: "R-1038",
-    clientId: "c4",
-    spaceId: "reunion",
+    id: 1038,
+    clientId: 4,
+    spaceId: 3,
     date: "2026-09-19",
     startTime: "11:00",
     endTime: "12:00",
@@ -172,7 +172,7 @@ export const initialReservations: Reservation[] = [
   },
 ];
 
-export const getSpace = (id?: string) =>
+export const getSpace = (id?: number) =>
   spaces.find((space) => space.id === id);
-export const getClient = (id: string) =>
+export const getClient = (id: number) =>
   clients.find((client) => client.id === id);

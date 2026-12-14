@@ -17,16 +17,16 @@ export interface CoworkDataContextValue extends CoworkData {
   error: string;
   refresh: () => Promise<void>;
   addClient: (client: Omit<Client, 'id' | 'avatar'>) => Promise<Client>;
-  updateClient: (id: string, client: Partial<Omit<Client, 'id' | 'avatar'>>) => Promise<Client>;
-  deleteClient: (id: string) => Promise<void>;
+  updateClient: (id: number, client: Partial<Omit<Client, 'id' | 'avatar'>>) => Promise<Client>;
+  deleteClient: (id: number) => Promise<void>;
   addSpace: (space: Omit<Space, 'id'>) => Promise<Space>;
-  updateSpace: (id: string, space: Partial<Omit<Space, 'id'>>) => Promise<Space>;
-  deleteSpace: (id: string) => Promise<void>;
+  updateSpace: (id: number, space: Partial<Omit<Space, 'id'>>) => Promise<Space>;
+  deleteSpace: (id: number) => Promise<void>;
   createReservation: (reservation: NewReservation) => Promise<Reservation>;
   saveReservation: (reservation: Reservation) => Promise<void>;
-  deleteReservation: (id: string) => Promise<void>;
-  getClient: (id: string) => Client | undefined;
-  getSpace: (id?: string) => Space | undefined;
+  deleteReservation: (id: number) => Promise<void>;
+  getClient: (id: number) => Client | undefined;
+  getSpace: (id?: number) => Space | undefined;
 }
 
 export const CoworkDataContext = createContext<CoworkDataContextValue | null>(

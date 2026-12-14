@@ -44,7 +44,7 @@ export function CoworkDataProvider({ children }: { children: ReactNode }) {
     return created;
   };
 
-  const updateClient = async (id: string, client: Partial<Omit<Client, 'id' | 'avatar'>>) => {
+  const updateClient = async (id: number, client: Partial<Omit<Client, 'id' | 'avatar'>>) => {
     const updated = await coworkApi.updateClient(id, client);
     setData((current) => ({
       ...current,
@@ -53,7 +53,7 @@ export function CoworkDataProvider({ children }: { children: ReactNode }) {
     return updated;
   };
 
-  const deleteClient = async (id: string) => {
+  const deleteClient = async (id: number) => {
     await coworkApi.deleteClient(id);
     setData((current) => ({
       ...current,
@@ -67,7 +67,7 @@ export function CoworkDataProvider({ children }: { children: ReactNode }) {
     return created;
   };
 
-  const updateSpace = async (id: string, space: Partial<Omit<Space, 'id'>>) => {
+  const updateSpace = async (id: number, space: Partial<Omit<Space, 'id'>>) => {
     const updated = await coworkApi.updateSpace(id, space);
     setData((current) => ({
       ...current,
@@ -76,7 +76,7 @@ export function CoworkDataProvider({ children }: { children: ReactNode }) {
     return updated;
   };
 
-  const deleteSpace = async (id: string) => {
+  const deleteSpace = async (id: number) => {
     await coworkApi.deleteSpace(id);
     setData((current) => ({
       ...current,
@@ -141,7 +141,7 @@ export function CoworkDataProvider({ children }: { children: ReactNode }) {
     setData((current) => ({ ...current, reservations: [created, ...current.reservations] }));
   };
 
-  const deleteReservation = async (id: string) => {
+  const deleteReservation = async (id: number) => {
     await coworkApi.deleteReservation(id);
     setData((current) => ({
       ...current,
@@ -149,8 +149,8 @@ export function CoworkDataProvider({ children }: { children: ReactNode }) {
     }));
   };
 
-  const getClient = (id: string) => data.clients.find((client) => client.id === id);
-  const getSpace = (id?: string) => data.spaces.find((space) => space.id === id);
+  const getClient = (id: number) => data.clients.find((client) => client.id === id);
+  const getSpace = (id?: number) => data.spaces.find((space) => space.id === id);
 
   return (
     <CoworkDataContext.Provider

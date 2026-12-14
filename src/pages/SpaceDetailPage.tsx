@@ -5,7 +5,7 @@ import { ReservationFacts, formatMoney } from "../components/ui";
 export function SpaceDetailPage() {
   const { id } = useParams();
   const { getSpace } = useCoworkData();
-  const space = getSpace(id);
+  const space = getSpace(id ? Number(id) : undefined);
 
   if (!space || !space.available)
     return (

@@ -56,7 +56,7 @@ const Stat = ({
 );
 function ReservationsTable({ editable = false }: { editable?: boolean }) {
   const { reservations, getClient, getSpace, saveReservation } = useCoworkData();
-  const update = async (id: string, status: ReservationStatus) => {
+  const update = async (id: number, status: ReservationStatus) => {
     const reservation = reservations.find((item) => item.id === id);
     if (reservation) await saveReservation({ ...reservation, status });
   };

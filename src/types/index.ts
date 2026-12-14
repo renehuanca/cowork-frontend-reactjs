@@ -10,7 +10,7 @@ export const SPACE_TYPES = [
 export type SpaceType = (typeof SPACE_TYPES)[number];
 
 export interface Space {
-  id: string;
+  id: number;
   name: string;
   type: SpaceType;
   description: string;
@@ -23,7 +23,7 @@ export interface Space {
 }
 
 export interface Client {
-  id: string;
+  id: number;
   name: string;
   email: string;
   phone: string;
@@ -34,23 +34,23 @@ export interface Client {
 export type UserRole = "ADMIN" | "RECEPTIONIST";
 
 export interface UserSession {
-  id: string;
+  id: number;
   email: string;
   name: string;
   role: UserRole;
 }
 
 export interface User {
-  id: string;
+  id: number;
   name: string;
   email: string;
   role: UserRole;
 }
 
 export interface Reservation {
-  id: string;
-  clientId: string;
-  spaceId: string;
+  id: number;
+  clientId: number;
+  spaceId: number;
   date: string;
   startTime: string;
   endTime: string;

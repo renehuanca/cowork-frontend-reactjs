@@ -7,7 +7,7 @@ interface RevenueBySpaceCardProps {
 }
 
 export function RevenueBySpaceCard({ items }: RevenueBySpaceCardProps) {
-  const [selectedId, setSelectedId] = useState<string>();
+  const [selectedId, setSelectedId] = useState<number>();
   const totalRevenue = items.reduce((sum, item) => sum + item.revenue, 0);
   const maxRevenue = items[0]?.revenue || 1;
   const selected =

@@ -13,7 +13,7 @@ const CLOSING_TIME = '18:30';
 export function BookingPage() {
   const { id } = useParams();
   const { getSpace } = useCoworkData();
-  const space = getSpace(id);
+  const space = getSpace(id ? Number(id) : undefined);
   const [done, setDone] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
