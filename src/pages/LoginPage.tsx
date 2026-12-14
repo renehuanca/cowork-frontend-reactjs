@@ -5,7 +5,7 @@ import { coworkApi } from '../api/coworkApi';
 import { setAuthToken } from '../api/http';
 import { setSession } from '../utils/session';
 import { AuthLayout } from '../components/auth/AuthLayout';
-import { TurnstileWidget } from '../components/auth/TurnstileWidget';
+import { RecaptchaWidget } from '../components/auth/RecaptchaWidget';
 import { Button } from '../components/ui';
 
 export function LoginPage() {
@@ -54,7 +54,7 @@ export function LoginPage() {
           <input required name="password" type="password" placeholder="••••••••" className="mt-2 w-full rounded-xl border border-ink/15 bg-sand px-4 py-3 font-normal outline-none focus:border-forest" />
         </label>
 
-        <TurnstileWidget onToken={setCaptchaToken} />
+        <RecaptchaWidget onToken={setCaptchaToken} />
 
         {error && <p className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</p>}
         <Button type="submit" size="lg" fullWidth disabled={loading}>{loading ? 'Ingresando...' : 'Ingresar al panel'}</Button>

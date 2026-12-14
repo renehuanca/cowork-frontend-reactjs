@@ -2,7 +2,7 @@ import {
   Building2,
   CalendarCheck,
   Clock3,
-  Download,
+  Eye,
   Pencil,
   Plus,
   Trash2,
@@ -13,7 +13,10 @@ import { useCoworkData } from "../store/CoworkDataContext";
 import type { Client, ReservationStatus, Space } from "../types";
 import { Button, formatMoney, StatusBadge } from "../components/ui";
 import { ReservationManagement } from "../components/reservations/ReservationManagement";
-import { downloadTablePdf } from "../utils/downloadPdfReport";
+import { createPdfPreview } from "../utils/downloadPdfReport";
+import type { PdfReportData } from "../utils/downloadPdfReport";
+import { PdfViewerModal } from "../components/reports/PdfViewerModal";
+import type { PdfPreviewState } from "../components/reports/PdfViewerModal";
 import { getRevenueBySpace } from "../utils/revenue";
 import { RevenueBySpaceCard } from "../components/reports/RevenueBySpaceCard";
 import { ClientFormModal } from "../components/clients/ClientFormModal";
@@ -411,12 +414,12 @@ export function AdminClientsPage() {
 function ReportCard({
   title,
   description,
-  onDownload,
+  onView,
   children,
 }: {
   title: string;
   description: string;
-  onDownload: () => void;
+  onView: () => void;
   children?: React.ReactNode;
 }) {
   return (
@@ -429,10 +432,10 @@ function ReportCard({
         {children}
         <button
           type="button"
-          onClick={onDownload}
+          onClick={onView}
           className="inline-flex items-center gap-2 rounded-full bg-forest px-4 py-2 text-sm font-bold text-white transition-opacity hover:opacity-90"
         >
-          <Download size={16} /> Descargar
+          <Eye size={16} /> Ver PDF
         </button>
       </div>
     </article>
@@ -499,6 +502,22 @@ export function AdminReportsPage() {
   const [revFrom, setRevFrom] = useState("");
   const [revTo, setRevTo] = useState("");
   const [revError, setRevError] = useState("");
+  const [pdfPreview, setPdfPreview] = useState<PdfPreviewState | null>(null);
+
+  const openPreview = (data: PdfReportData) => {
+    const { url, filename } = createPdfPreview(data);
+    setPdfPreview((current) => {
+      if (current) URL.revokeObjectURL(current.url);
+      return { url, filename };
+    });
+  };
+
+  const closePreview = () => {
+    setPdfPreview((current) => {
+      if (current) URL.revokeObjectURL(current.url);
+      return null;
+    });
+  };
 
   const filterByRange = (from: string, to: string) =>
     reservations.filter(
@@ -525,8 +544,8 @@ export function AdminReportsPage() {
       ? `${name}-${from || "inicio"}-${to || "hoy"}.pdf`
       : `${name}-todas-las-fechas.pdf`;
 
-  const downloadGeneral = () => {
-    downloadTablePdf({
+  const previewGeneral = () => {
+    openPreview({
       title: "Reporte general Cowork Sopocachi",
       subtitle: "Todas las fechas",
       summary: [
@@ -571,13 +590,13 @@ export function AdminReportsPage() {
     });
   };
 
-  const downloadReservations = () => {
+  const previewReservations = () => {
     if (!rangeIsValid(resFrom, resTo)) {
       setResError('La fecha "Desde" no puede ser posterior a "Hasta".');
       return;
     }
     setResError("");
-    downloadTablePdf({
+    openPreview({
       title: "Reporte de reservas",
       subtitle: `Periodo: ${rangeLabel(resFrom, resTo)}`,
       summary: [
@@ -608,7 +627,7 @@ export function AdminReportsPage() {
     });
   };
 
-  const downloadRevenue = () => {
+  const previewRevenue = () => {
     if (!rangeIsValid(revFrom, revTo)) {
       setRevError('La fecha "Desde" no puede ser posterior a "Hasta".');
       return;
@@ -619,7 +638,7 @@ export function AdminReportsPage() {
       (sum, item) => sum + item.revenue,
       0,
     );
-    downloadTablePdf({
+    openPreview({
       title: "Ingresos por espacio",
       subtitle: `Periodo: ${rangeLabel(revFrom, revTo)}`,
       summary: [`Ingresos totales: Bs ${totalInRange}`],
@@ -643,8 +662,8 @@ export function AdminReportsPage() {
     });
   };
 
-  const downloadClients = () => {
-    downloadTablePdf({
+  const previewClients = () => {
+    openPreview({
       title: "Reporte de clientes",
       subtitle: "Todos los clientes registrados",
       summary: [`Clientes: ${clients.length}`],
@@ -666,7 +685,7 @@ export function AdminReportsPage() {
   return (
     <Page eyebrow="ANÁLISIS" title="Reportes">
       <p className="mt-2 text-ink/60">
-        Descarga la información del coworking en PDF.
+        Genera una vista previa del PDF y descárgalo cuando lo necesites.
       </p>
       <div className="mt-9">
         <h2 className="font-display text-2xl">Reportes disponibles</h2>
@@ -674,12 +693,12 @@ export function AdminReportsPage() {
           <ReportCard
             title="Reporte general (PDF)"
             description="Todas las fechas. Ingresos, estados y detalle de todas las reservas."
-            onDownload={downloadGeneral}
+            onView={previewGeneral}
           />
           <ReportCard
             title="Reservas (PDF)"
             description="Con cliente, espacio, horario y estado. Puedes elegir un rango de fechas o dejarlo vacío para incluir todas."
-            onDownload={downloadReservations}
+            onView={previewReservations}
           >
             <ReportDateRange
               from={resFrom}
@@ -698,7 +717,7 @@ export function AdminReportsPage() {
           <ReportCard
             title="Ingresos por espacio (PDF)"
             description="Ingresos, reservas y ticket promedio por espacio. Puedes elegir un rango de fechas o dejarlo vacío para incluir todas."
-            onDownload={downloadRevenue}
+            onView={previewRevenue}
           >
             <ReportDateRange
               from={revFrom}
@@ -717,10 +736,11 @@ export function AdminReportsPage() {
           <ReportCard
             title="Clientes (PDF)"
             description="Todos los clientes registrados con su contacto y cantidad de reservas."
-            onDownload={downloadClients}
+            onView={previewClients}
           />
         </div>
       </div>
+      <PdfViewerModal preview={pdfPreview} onClose={closePreview} />
     </Page>
   );
 }

@@ -6,7 +6,7 @@ interface PdfTable {
   body: (string | number)[][];
 }
 
-interface PdfReportData {
+export interface PdfReportData {
   title: string;
   subtitle?: string;
   summary?: string[];
@@ -14,7 +14,14 @@ interface PdfReportData {
   filename: string;
 }
 
-export function downloadTablePdf(data: PdfReportData) {
+export interface PdfPreview {
+  url: string;
+  filename: string;
+  blob: Blob;
+  revoke: () => void;
+}
+
+function buildDoc(data: PdfReportData) {
   const doc = new jsPDF();
   doc.setFontSize(16);
   doc.text(data.title, 14, 16);
@@ -50,5 +57,26 @@ export function downloadTablePdf(data: PdfReportData) {
     startY = lastY + 8;
   });
 
-  doc.save(data.filename);
+  return doc;
+}
+
+/**
+ * Genera el PDF y devuelve una URL temporal (blob) para previsualizarlo
+ * dentro de la aplicación. Recuerda llamar a `revoke()` cuando ya no se use.
+ */
+export function createPdfPreview(data: PdfReportData): PdfPreview {
+  const doc = buildDoc(data);
+  const blob = doc.output('blob') as Blob;
+  const url = URL.createObjectURL(blob);
+
+  return {
+    url,
+    filename: data.filename,
+    blob,
+    revoke: () => URL.revokeObjectURL(url),
+  };
+}
+
+export function downloadTablePdf(data: PdfReportData) {
+  buildDoc(data).save(data.filename);
 }

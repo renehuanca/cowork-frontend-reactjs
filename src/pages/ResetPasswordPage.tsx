@@ -3,7 +3,7 @@ import type { FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { coworkApi } from '../api/coworkApi';
 import { AuthLayout } from '../components/auth/AuthLayout';
-import { TurnstileWidget } from '../components/auth/TurnstileWidget';
+import { RecaptchaWidget } from '../components/auth/RecaptchaWidget';
 import { Button } from '../components/ui';
 import { getPasswordStrength, strengthColor, strengthLabel } from '../utils/passwordStrength';
 
@@ -52,7 +52,7 @@ export function ResetPasswordPage() {
             <div className={`h-2 rounded-full ${strengthColor[strength]}`} style={{ width: strength === 'debil' ? '33%' : strength === 'intermedia' ? '66%' : '100%' }} />
           </div>
         </div>
-        <TurnstileWidget onToken={setCaptchaToken} />
+        <RecaptchaWidget onToken={setCaptchaToken} />
         {error && <p className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</p>}
         {ok && <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{ok}</p>}
         <Button type="submit" size="lg" fullWidth disabled={loading}>{loading ? 'Guardando...' : 'Actualizar contraseña'}</Button>

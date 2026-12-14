@@ -3,7 +3,7 @@ import type { FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { coworkApi } from '../api/coworkApi';
 import { AuthLayout } from '../components/auth/AuthLayout';
-import { TurnstileWidget } from '../components/auth/TurnstileWidget';
+import { RecaptchaWidget } from '../components/auth/RecaptchaWidget';
 import { Button } from '../components/ui';
 
 export function ForgotPasswordPage() {
@@ -35,7 +35,7 @@ export function ForgotPasswordPage() {
         <label className="block text-sm font-bold">Correo electrónico
           <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-2 w-full rounded-xl border border-ink/15 bg-sand px-4 py-3 font-normal outline-none focus:border-forest" />
         </label>
-        <TurnstileWidget onToken={setCaptchaToken} />
+        <RecaptchaWidget onToken={setCaptchaToken} />
         {error && <p className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</p>}
         {message && <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{message}</p>}
         <Button type="submit" size="lg" fullWidth disabled={loading}>{loading ? 'Enviando...' : 'Enviar enlace'}</Button>
