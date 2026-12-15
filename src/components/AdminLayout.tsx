@@ -103,12 +103,16 @@ export function AdminLayout() {
           </button>
         </div>
       </aside>
-      <header className="sticky top-0 z-20 flex h-16 items-center justify-between bg-ink px-5 text-white lg:hidden">
+      <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-ink/5 bg-white px-5 text-ink lg:hidden">
         <span className="flex items-center gap-2">
           <img src={logo} alt="Cowork Sopocachi" className="h-10 w-auto" />
-          <small className="font-sans text-xs text-white/50">PANEL</small>
+          <small className="font-sans text-xs text-ink/40">PANEL</small>
         </span>
-        <button onClick={() => setOpen(!open)}>
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-label={open ? "Cerrar menú" : "Abrir menú"}
+        >
           {open ? <X /> : <Menu />}
         </button>
       </header>
