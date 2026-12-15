@@ -2,6 +2,7 @@ export { Button } from "./ui/Button";
 export { ButtonLink } from "./ui/ButtonLink";
 export { Feature } from "./ui/Feature";
 export { PageHeader } from "./ui/PageHeader";
+export { PasswordStrengthBar } from "./ui/PasswordStrengthBar";
 export { ReservationFacts } from "./ui/ReservationFacts";
 export { SpaceCard } from "./ui/SpaceCard";
 export { StatusBadge } from "./ui/StatusBadge";

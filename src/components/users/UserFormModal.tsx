@@ -2,7 +2,9 @@ import { useState } from 'react';
 import type { User, UserRole } from '../../types';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
+import { PasswordStrengthBar } from '../ui/PasswordStrengthBar';
 import { TextField } from '../ui/TextField';
+import { getPasswordStrength } from '../../utils/passwordStrength';
 
 export interface UserFormData {
   name: string;
@@ -50,6 +52,14 @@ export function UserFormModal({ user, lockRole, onClose, onSave }: UserFormModal
     }
     if (user && password && password.length < 8) {
       setError('La nueva contraseña debe tener al menos 8 caracteres.');
+      return;
+    }
+    if ((!user || password) && getPasswordStrength(password) === 'debil') {
+      setError(
+        user
+          ? 'La nueva contraseña es débil. Usa al menos 8 caracteres, letras y números.'
+          : 'La contraseña es débil. Usa al menos 8 caracteres, letras y números.',
+      );
       return;
     }
 
@@ -128,6 +138,7 @@ export function UserFormModal({ user, lockRole, onClose, onSave }: UserFormModal
           placeholder={user ? 'Dejar vacío para no cambiar' : 'Mínimo 8 caracteres'}
           className="sm:col-span-2"
         />
+        <PasswordStrengthBar password={form.password} className="sm:col-span-2" />
       </div>
       {error && <p className="mt-5 rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</p>}
     </Modal>

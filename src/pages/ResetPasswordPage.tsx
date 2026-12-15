@@ -5,7 +5,8 @@ import { coworkApi } from '../api/coworkApi';
 import { AuthLayout } from '../components/auth/AuthLayout';
 import { RecaptchaWidget } from '../components/auth/RecaptchaWidget';
 import { Button } from '../components/ui';
-import { getPasswordStrength, strengthColor, strengthLabel } from '../utils/passwordStrength';
+import { PasswordStrengthBar } from '../components/ui/PasswordStrengthBar';
+import { getPasswordStrength } from '../utils/passwordStrength';
 
 export function ResetPasswordPage() {
   const [params] = useSearchParams();
@@ -43,15 +44,7 @@ export function ResetPasswordPage() {
         <label className="block text-sm font-bold">Nueva contraseña
           <input required type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="mt-2 w-full rounded-xl border border-ink/15 bg-sand px-4 py-3 font-normal outline-none focus:border-forest" />
         </label>
-        <div>
-          <div className="mb-2 flex items-center justify-between text-sm">
-            <span className="text-ink/60">Fuerza de contraseña</span>
-            <span className="font-bold">{strengthLabel[strength]}</span>
-          </div>
-          <div className="h-2 rounded-full bg-ink/10">
-            <div className={`h-2 rounded-full ${strengthColor[strength]}`} style={{ width: strength === 'debil' ? '33%' : strength === 'intermedia' ? '66%' : '100%' }} />
-          </div>
-        </div>
+        <PasswordStrengthBar password={password} />
         <RecaptchaWidget onToken={setCaptchaToken} />
         {error && <p className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</p>}
         {ok && <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{ok}</p>}

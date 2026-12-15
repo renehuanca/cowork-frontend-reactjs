@@ -23,3 +23,21 @@ export const strengthColor: Record<PasswordStrength, string> = {
   intermedia: 'bg-amber-500',
   fuerte: 'bg-emerald-600',
 };
+
+export const strengthTextColor: Record<PasswordStrength, string> = {
+  debil: 'text-rose-600',
+  intermedia: 'text-amber-600',
+  fuerte: 'text-emerald-700',
+};
+
+export const strengthLevel: Record<PasswordStrength, number> = {
+  debil: 1,
+  intermedia: 2,
+  fuerte: 3,
+};
+
+export const strengthHint: Record<PasswordStrength, string> = {
+  debil: 'Usa al menos 8 caracteres, letras y números.',
+  intermedia: 'Agrega mayúsculas y un símbolo para hacerla fuerte.',
+  fuerte: '¡Contraseña segura!',
+};
