@@ -8,7 +8,7 @@ import {
   Trash2,
   Users,
 } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useCoworkData } from "../store/CoworkDataContext";
 import type { Client, ReservationStatus, Space } from "../types";
 import { Button, formatMoney, StatusBadge } from "../components/ui";
@@ -17,8 +17,8 @@ import { createPdfPreview } from "../utils/downloadPdfReport";
 import type { PdfReportData } from "../utils/downloadPdfReport";
 import { PdfViewerModal } from "../components/reports/PdfViewerModal";
 import type { PdfPreviewState } from "../components/reports/PdfViewerModal";
-import { getRevenueBySpace } from "../utils/revenue";
-import { RevenueBySpaceCard } from "../components/reports/RevenueBySpaceCard";
+import { getMonthlyRevenue, getRevenueBySpace } from "../utils/revenue";
+import { RevenueByMonthCard } from "../components/reports/RevenueByMonthCard";
 import { ClientFormModal } from "../components/clients/ClientFormModal";
 import { SpaceFormModal } from "../components/spaces/SpaceFormModal";
 import { getSession } from "../utils/session";
@@ -129,6 +129,10 @@ export function AdminDashboardPage() {
     (r) => r.status === "Confirmada",
   ).length;
   const activeSpaces = spaces.filter((space) => space.available).length;
+  const monthlyRevenue = useMemo(
+    () => getMonthlyRevenue(reservations),
+    [reservations],
+  );
   return (
     <Page eyebrow="PANEL DE CONTROL" title={`Buenos días, ${session?.name ?? "Usuario"}.`}>
       {error && <p className="mt-4 rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</p>}
@@ -160,7 +164,7 @@ export function AdminDashboardPage() {
         />
       </div>
       <div className="mt-9">
-        <RevenueBySpaceCard items={getRevenueBySpace(spaces, reservations)} />
+        <RevenueByMonthCard items={monthlyRevenue} />
       </div>
       <div className="mt-9">
         <div className="mb-4 flex items-center justify-between">
